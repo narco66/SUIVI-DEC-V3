@@ -1,0 +1,13 @@
+<div class="row g-3">
+    <div class="col-md-6"><label class="form-label">Action</label><select class="form-select" name="action_id" required><option value="">--</option>@foreach($actions as $action)<option value="{{ $action->id }}" @selected((string) old('action_id', $activity->action_id ?? '') === (string) $action->id)>{{ $action->title }}</option>@endforeach</select></div>
+    <div class="col-md-6"><label class="form-label">Direction</label><select class="form-select" name="direction_id"><option value="">--</option>@foreach($directions as $direction)<option value="{{ $direction->id }}" @selected((string) old('direction_id', $activity->direction_id ?? '') === (string) $direction->id)>{{ $direction->name }}</option>@endforeach</select></div>
+    <div class="col-md-3"><label class="form-label">Code</label><input class="form-control" name="code" value="{{ old('code', $activity->code ?? '') }}" required></div>
+    <div class="col-md-9"><label class="form-label">Titre</label><input class="form-control" name="title" value="{{ old('title', $activity->title ?? '') }}" required></div>
+    <div class="col-md-3"><label class="form-label">Date debut</label><input type="date" class="form-control" name="start_date" value="{{ old('start_date', isset($activity->start_date) ? $activity->start_date->format('Y-m-d') : '') }}"></div>
+    <div class="col-md-3"><label class="form-label">Date fin</label><input type="date" class="form-control" name="end_date" value="{{ old('end_date', isset($activity->end_date) ? $activity->end_date->format('Y-m-d') : '') }}"></div>
+    <div class="col-md-2"><label class="form-label">Budget</label><input type="number" min="0" step="0.01" class="form-control" name="budget" value="{{ old('budget', $activity->budget ?? '') }}"></div>
+    <div class="col-md-2"><label class="form-label">Statut</label>@php $status = old('status', $activity->status ?? 'draft'); @endphp<select class="form-select" name="status">@foreach(['draft','active','completed','blocked','cancelled'] as $value)<option value="{{ $value }}" @selected($status === $value)>{{ $value }}</option>@endforeach</select></div>
+    <div class="col-md-2"><label class="form-label">Progression</label><input type="number" min="0" max="100" step="0.01" class="form-control" name="progress_rate" value="{{ old('progress_rate', $activity->progress_rate ?? 0) }}"></div>
+    <div class="col-12"><label class="form-label">Description</label><textarea class="form-control" rows="3" name="description">{{ old('description', $activity->description ?? '') }}</textarea></div>
+</div>
+<div class="mt-4 d-flex gap-2"><button class="btn btn-primary">Enregistrer</button><a class="btn btn-outline-secondary" href="{{ route('admin.activities.index') }}">Annuler</a></div>

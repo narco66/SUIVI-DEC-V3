@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -c \":*)",
+      "Bash(php --version)",
+      "Bash(php -r \":*)",
+      "Bash(php /tmp/write_form.php)",
+      "Bash(echo $TMPDIR)",
+      "Bash(php write_form.php)",
+      "Bash(rm write_form.php)",
+      "Bash(php artisan view:cache)",
+      "Bash(php -r \"echo sha1\\(''C:/laragon/www/SUIVI-DEC-V3/resources/views/admin/operational-updates/partials/form.blade.php''\\) . PHP_EOL;\")",
+      "Bash(grep -rl \"operational-updates.partials.form\\\\|operational-updates/partials/form\\\\|operational-updates\\\\\\\\partials\\\\\\\\form\" \"c:/laragon/www/SUIVI-DEC-V3/storage/framework/views/\")",
+      "Bash(xargs grep -l \"actions\\\\|axes\\\\|activities\\\\|milestones\\\\|deliverables\")",
+      "Bash(php -l /c/laragon/www/SUIVI-DEC-V3/app/Exports/DecisionsReportExport.php /c/laragon/www/SUIVI-DEC-V3/app/Exports/OperationalUpdatesReportExport.php)",
+      "Bash(php -l /c/laragon/www/SUIVI-DEC-V3/app/Http/Controllers/Admin/ReportingController.php /c/laragon/www/SUIVI-DEC-V3/app/Services/Audit/AuditLogger.php /c/laragon/www/SUIVI-DEC-V3/app/Models/Decision.php)",
+      "Bash(xargs grep -l \"reporting\\\\|Reporting\\\\|REPORTING\")",
+      "Bash(grep -iE \"\\\\.php$\")"
+    ],
+    "additionalDirectories": [
+      "\\tmp",
+      "c:\\tmp"
+    ]
+  }
+}
